@@ -1,0 +1,8 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /
+ErrorDocument 404 /404
+RewriteRule ^(controllers|models|views|config) 404 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
